@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>طلب صرف — سمافريكا</title>
+<meta name="claude:search" content="نموذج طلب صرف مالي لمشروع العيادات الرقمية الجوالة. يقدّم الشخص طلبه بمبلغه وغرضه دون اختيار بند الميزانية، ثم تراجع المسؤولة المالية الطلب وتحدد البند ومستوى الاعتماد وتتابع حالته حتى الصرف.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1b2a3a;--mut:#5d6b7a;--line:#d9e0e8;--navy:#1f3a5f;--teal:#0f7b83;--warn:#a65a00;--ok:#1b7a43;--bad:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12181f;--card:#1a232d;--ink:#e6ebf0;--mut:#9aa8b6;--line:#2b3947;--navy:#8fb3e0;--teal:#4fc3cc;--warn:#e0a24a;--ok:#5fcf8a;--bad:#f28b82}}
+:root[data-theme="dark"]{--bg:#12181f;--card:#1a232d;--ink:#e6ebf0;--mut:#9aa8b6;--line:#2b3947;--navy:#8fb3e0;--teal:#4fc3cc;--warn:#e0a24a;--ok:#5fcf8a;--bad:#f28b82}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Tajawal,Tahoma,sans-serif}
+header{background:#1f3a5f;color:#fff;padding:22px 18px 18px}
+header .in,main{max-width:920px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.85;font-size:14px}
+nav{display:flex;gap:6px;max-width:920px;margin:16px auto 0;padding:0 14px}
+nav button{flex:1;padding:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit;font-weight:500;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme="dark"] nav button[aria-pressed=true]{color:#12181f}
+main{padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
+h2{margin:0 0 12px;font-size:18px;color:var(--navy)}
+label{display:block;font-weight:500;margin:12px 0 4px;font-size:15px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+textarea{min-height:84px;resize:vertical}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.btn{padding:12px 20px;border:0;border-radius:8px;background:var(--teal);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:16px}
+:root[data-theme="dark"] .btn{color:#12181f}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line);margin:0}
+.docs{border-inline-start:4px solid var(--teal);background:var(--bg);padding:10px 14px;border-radius:6px;margin-top:12px;font-size:15px}
+.docs ul{margin:4px 0 0;padding-inline-start:20px}
+.hint{color:var(--mut);font-size:14px}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:700;border:1px solid currentColor}
+.s-new{color:var(--mut)}.s-rev{color:var(--warn)}.s-ok{color:var(--teal)}.s-paid{color:var(--ok)}.s-no{color:var(--bad)}
+.req{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;background:var(--card)}
+.req .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.req .amt{font-weight:700;font-size:18px;color:var(--navy)}
+.meta{color:var(--mut);font-size:14px;margin:4px 0}
+.fin{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.bal{font-size:14px;margin-top:6px}
+.bal.over{color:var(--bad);font-weight:700}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acts .btn{margin-top:0;padding:8px 14px;font-size:14px}
+.btn.bad{background:var(--bad)}
+.empty{text-align:center;color:var(--mut);padding:28px}
+.done{background:var(--bg);border:1px solid var(--teal);padding:14px;border-radius:8px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>طلب صرف</h1><p>سمافريكا للابتكار — مشروع العيادات الرقمية الجوالة (منحة FRF / MADRE)</p></div></header>
+<nav><button id="tNew" aria-pressed="true">تقديم طلب</button><button id="tMine" aria-pressed="false">طلباتي</button><button id="tFin" aria-pressed="false" hidden>مراجعة المالية</button></nav>
+<main>
+<section id="vNew">
+ <div id="done" class="done" hidden></div>
+ <div class="card">
+  <h2>بيانات الطلب</h2>
+  <div class="row">
+   <div><label for="name">الاسم</label><input id="name" autocomplete="name"></div>
+   <div><label for="role">الصفة / الوظيفة</label><input id="role"></div>
+  </div>
+  <label for="type">نوع الطلب</label>
+  <select id="type"></select>
+  <div id="docs" class="docs"></div>
+  <label for="files">المرفقات (صور أو PDF)</label>
+  <input id="files" type="file" multiple accept="image/*,application/pdf">
+  <div class="row">
+   <div><label for="amount">المبلغ المطلوب</label><input id="amount" type="number" min="0" step="any" inputmode="decimal"></div>
+   <div><label for="cur">العملة</label><select id="cur"><option value="SDG">جنيه سوداني (SDG)</option><option value="USD">دولار (USD)</option></select></div>
+  </div>
+  <div id="conv" class="hint"></div>
+  <label for="desc">الغرض من الصرف</label>
+  <textarea id="desc" placeholder="اكتب بإيجاز لماذا تحتاج المبلغ ولمن سيُدفع"></textarea>
+  <div id="err" class="hint" style="color:var(--bad)" role="alert"></div>
+  <button class="btn" id="send">إرسال الطلب</button>
+ </div>
+</section>
+<section id="vMine" hidden><div id="mine"></div></section>
+<section id="vFin" hidden><div id="fin"></div></section>
+</main>
+<script>
+var RATE=6717.25;
+var TYPES={
+ "جلسة توعية":["خطة الجلسة وطلب الصرف","فواتير مبدئية للمصروفات"],
+ "أدوات رقمية واشتراكات":["فاتورة اشتراك إلكترونية"],
+ "أمن وحماية":["مستند توثيق للمصروف"],
+ "مصروفات إدارية (Overhead)":["لا يلزم مرفقات مع الطلب"],
+ "أخرى":["فاتورة أو مستند يثبت المبلغ"]};
+var CODES={"1.1.1":2800,"1.1.2":13906,"1.1.3":1600,"1.1.4":1600,"1.2.1":15000,"1.2.2":4500,"1.2.3":4000,"1.2.4":800,"1.2.5":900,"1.2.6":3000,"1.2.7":3463,"1.2.8":6750,"1.2.9":600,"1.2.10":9493,"1.2.11":2750,"1.2.12":288,"1.2.13":3000,"1.3.1":2000,"1.3.2":250,"2.1":1300,"2.2":1000,"2.3":2000,"2.4":9000};
+var ST={new:["جديد","s-new"],rev:["قيد المراجعة","s-rev"],ok:["معتمد","s-ok"],paid:["تم الصرف","s-paid"],no:["مرفوض","s-no"]};
+var $=function(i){return document.getElementById(i)};
+var db=null,uid=null,isFin=false,rows=[],mineIds=[];
+try{mineIds=JSON.parse(localStorage.getItem("mine")||"[]")}catch(e){}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function usd(r){return r.cur==="USD"?r.amount:r.amount/RATE}
+function fmt(n){return Math.round(n).toLocaleString("en-US")}
+function level(u){return u<=200?"مسؤول المالية + مدير المشروع":u<=1500?"مدير المشروع + مسؤول المالية":"مدير المشروع + القائد الاستراتيجي"}
+$("type").innerHTML=Object.keys(TYPES).map(function(t){return"<option>"+t+"</option>"}).join("");
+function showDocs(){$("docs").innerHTML="أرفق مع الطلب:<ul>"+TYPES[$("type").value].map(function(d){return"<li>"+d+"</li>"}).join("")+"</ul>"}
+function showConv(){var a=parseFloat($("amount").value);if(!a){$("conv").textContent="";return}
+ $("conv").textContent=$("cur").value==="SDG"?"يعادل تقريباً "+(a/RATE).toFixed(2)+" دولار":"يعادل تقريباً "+fmt(a*RATE)+" جنيه"}
+$("type").onchange=showDocs;$("amount").oninput=showConv;$("cur").onchange=showConv;showDocs();
+function tab(n){["New","Mine","Fin"].forEach(function(k){$("v"+k).hidden=k!==n;$("t"+k).setAttribute("aria-pressed",k===n)});if(n==="Mine")drawMine();if(n==="Fin")drawFin()}
+$("tNew").onclick=function(){tab("New")};$("tMine").onclick=function(){tab("Mine")};$("tFin").onclick=function(){tab("Fin")};
+function id(){return"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+$("send").onclick=async function(){
+ var a=parseFloat($("amount").value),n=$("name").value.trim(),d=$("desc").value.trim();
+ if(!n||!a||a<=0||!d){$("err").textContent="اكتب الاسم والمبلغ والغرض قبل الإرسال.";return}
+ if(!db){$("err").textContent="تعذر الاتصال بقاعدة البيانات. افتح الرابط بحساب مسجّل ثم أعد المحاولة.";return}
+ var r={id:id(),name:n,role:$("role").value.trim(),type:$("type").value,amount:a,cur:$("cur").value,desc:d,status:"new",code:"",note:"",at:Date.now(),by:uid||""};
+ $("send").disabled=true;
+ try{var fl=[],fs=$("files").files;if(fs.length){var as=await claude.use("assets");if(!as){$("err").textContent="رفع الملفات غير متاح لحسابك. اطلب من المالية صلاحية الرفع.";$("send").disabled=false;return}for(var k=0;k<fs.length;k++){var up=await as.upload(fs[k]);fl.push({id:up.id,name:fs[k].name})}}r.files=fl;await db.collection("requests").doc(r.id).set(r);mineIds.push(r.id);try{localStorage.setItem("mine",JSON.stringify(mineIds))}catch(e){}
+  $("err").textContent="";$("done").hidden=false;$("done").textContent="تم إرسال الطلب. ستراجعه المسؤولة المالية وتجد حالته في «طلباتي».";
+  ["amount","desc","files"].forEach(function(k){$(k).value=""});showConv()}
+ catch(e){$("err").textContent="لم يُرسل الطلب. تأكد من الاتصال وأعد المحاولة."}
+ $("send").disabled=false};
+function card(r,fin){
+ var u=usd(r),s=ST[r.status]||ST.new,h='<div class="req"><div class="top"><div><b>'+esc(r.name)+'</b> <span class="hint">'+esc(r.role||"")+'</span></div><span class="tag '+s[1]+'">'+s[0]+'</span></div>';
+ h+='<div class="meta">'+esc(r.type)+' — '+new Date(r.at).toLocaleDateString("ar-EG-u-nu-latn")+'</div>';
+ h+='<div class="amt">'+fmt(r.amount)+' '+(r.cur==="USD"?"$":"جنيه")+' <span class="hint">(≈ '+(r.cur==="USD"?fmt(r.amount*RATE)+' جنيه':u.toFixed(2)+' $')+')</span></div>';
+ h+='<div>'+esc(r.desc)+'</div>';
+ (r.files||[]).forEach(function(f){h+='<div class="meta"><a href="/_blob/'+esc(f.id)+'" target="_blank" rel="noopener">'+esc(f.name)+'</a></div>'});
+ if(!fin){if(r.code)h+='<div class="meta">البند: '+esc(r.code)+'</div>';if(r.note)h+='<div class="meta">ملاحظة المالية: '+esc(r.note)+'</div>';return h+'</div>'}
+ h+='<div class="fin"><div class="meta">مستوى الاعتماد المطلوب: <b>'+level(u)+'</b></div>';
+ h+='<label for="c'+r.id+'">بند الميزانية</label><select data-id="'+r.id+'" data-f="code" id="c'+r.id+'"><option value="">اختر البند</option>'+Object.keys(CODES).map(function(c){return'<option'+(c===r.code?" selected":"")+'>'+c+'</option>'}).join("")+'</select>';
+ if(r.code){var used=0;rows.forEach(function(x){if(x.code===r.code&&(x.status==="ok"||x.status==="paid"))used+=usd(x)});var left=CODES[r.code]-used,over=(r.status==="new"||r.status==="rev")&&u>left;
+  h+='<div class="bal'+(over?" over":"")+'">المتبقي في البند '+r.code+': '+fmt(left)+' $'+(over?' — الطلب يتجاوز المتبقي':'')+'</div>'}
+ h+='<label for="n'+r.id+'">ملاحظة</label><input id="n'+r.id+'" data-id="'+r.id+'" data-f="note" value="'+esc(r.note||"")+'">';
+ h+='<div class="acts">'+[["rev","قيد المراجعة"],["ok","اعتماد"],["paid","تم الصرف"],["no","رفض"]].map(function(b){return'<button class="btn'+(b[0]==="no"?" bad":"")+(r.status===b[0]?" sec":"")+'" data-id="'+r.id+'" data-st="'+b[0]+'">'+b[1]+'</button>'}).join("")+'</div></div></div>';
+ return h}
+function drawMine(){var m=rows.filter(function(r){return mineIds.indexOf(r.id)>-1||(uid&&r.by===uid)});
+ $("mine").innerHTML=m.length?m.map(function(r){return card(r,false)}).join(""):'<div class="empty">لم تقدّم أي طلب بعد.</div>'}
+function drawFin(){if(!isFin)return;if($("fin").contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;
+ var tot=0;rows.forEach(function(r){if(r.status==="new"||r.status==="rev")tot++});
+ $("fin").innerHTML='<div class="card"><h2>الطلبات المنتظرة: '+tot+'</h2><p class="hint">اختر البند ثم غيّر الحالة. المتبقي يُحسب من الطلبات المعتمدة والمصروفة.</p></div>'+(rows.length?rows.map(function(r){return card(r,true)}).join(""):'<div class="empty">لا توجد طلبات.</div>')}
+$("fin").addEventListener("change",function(e){var t=e.target;if(t.dataset.f)upd(t.dataset.id,t.dataset.f,t.value)});
+$("fin").addEventListener("click",function(e){var t=e.target;if(t.dataset.st)upd(t.dataset.id,"status",t.dataset.st)});
+async function upd(i,f,v){var r=rows.find(function(x){return x.id===i});
+ if(f==="status"&&(v==="ok"||v==="paid")&&!r.code){alert;$("fin").insertAdjacentHTML("afterbegin",'<div class="done" style="border-color:var(--bad)">اختر بند الميزانية أولاً.</div>');setTimeout(drawFin,1800);return}
+ var o={};o[f]=v;try{await db.collection("requests").doc(i).update(o)}catch(e){}}
+(async function(){
+ try{var user=await claude.use("user");if(user){uid=await user.id();isFin=await user.canEdit();$("tFin").hidden=!isFin}}catch(e){}
+ try{db=await claude.use("db")}catch(e){}
+ if(db){db.collection("requests").onSnapshot(function(s){rows=s.docs.map(function(d){return d.data()}).sort(function(a,b){return b.at-a.at});
+  if(!$("vMine").hidden)drawMine();if(!$("vFin").hidden)drawFin()},function(){})}
+})();
+</script>
+</body>
+</html>
